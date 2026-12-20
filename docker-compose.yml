@@ -1,0 +1,23 @@
+
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: supply_chain_pg
+    environment:
+      POSTGRES_USER: analyst
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: supply_chain
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d   # auto-run SQL on first start
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U analyst -d supply_chain"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
