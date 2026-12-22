@@ -11,7 +11,7 @@ DROP TABLE IF EXISTS silver.suppliers CASCADE;
 CREATE TABLE silver.suppliers (
     supplier_id     UUID PRIMARY KEY,
     supplier_name   TEXT NOT NULL,
-    parent_id       UUID REFERENCES silver.suppliers(supplier_id),
+    parent_id UUID REFERENCES silver.suppliers(supplier_id) DEFERRABLE INITIALLY DEFERRED,
     country         TEXT NOT NULL,
     contact_email   TEXT NOT NULL UNIQUE,
     updated_at      TIMESTAMPTZ NOT NULL DEFAULT now()
